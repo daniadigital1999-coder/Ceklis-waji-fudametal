@@ -1,0 +1,60 @@
+import os
+import time
+
+def clear_screen():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+def trading_checkpoint():
+    clear_screen()
+    print("===============================================")
+    print("   🎮 SYSTEM START: TRADING MISSION CONTROL 🎮   ")
+    print("        MODE: UNIVERSAL & SILENT TRADING        ")
+    print("===============================================\n")
+
+    mission_points = [
+        # FUNDAMENTAL
+        {"cat": "FUNDAMENTAL", "q": "Apakah berita dunia mendukung arah trading ini?", "short": "Fndmtl"},
+        {"cat": "FUNDAMENTAL", "q": "Apakah sudah cek jadwal news (High Impact) jam ini?", "short": "News"},
+        
+        # TECHNICAL
+        {"cat": "TECHNICAL", "q": "Apakah harga berada di area Support/Resisten (Bukan Pucuk)?", "short": "Setup"},
+        {"cat": "TECHNICAL", "q": "Apakah ada konfirmasi candle/indikator untuk entry?", "short": "Signal"},
+        
+        # RISK MANAGEMENT
+        {"cat": "RISK MGMT", "q": "Apakah Lot sudah minimal (0.01) / Anti-Serakah?", "short": "Lot"},
+        {"cat": "RISK MGMT", "q": "Apakah Risk/Reward Ratio sudah minimal 1:3 atau 1:5?", "short": "R/R"},
+        
+        # PSYCHOLOGY (ANTI-SLOT)
+        {"cat": "PSYCHOLOGY", "q": "Apakah kamu trading dalam kondisi SENYAP (Silent Mode)?", "short": "Silent"},
+        {"cat": "PSYCHOLOGY", "q": "Apakah ini murni ANALISA (bukan dorongan Judi Slot)?", "short": "Anti-Slot"},
+        {"cat": "PSYCHOLOGY", "q": "Jika rugi/MC, apakah kamu siap berhenti dan TIDAK DEPOSIT lagi?", "short": "Mental"}
+    ]
+
+    checklist = []
+    
+    for i, item in enumerate(mission_points):
+        print(f"[{item['cat']}]")
+        val = input(f" >> {item['q']} (y/n): ").lower()
+        if val == 'y':
+            checklist.append(True)
+        else:
+            checklist.append(False)
+            print("\n⚠️  WARNING: KRITERIA TIDAK TERPENUHI!")
+            break
+        print("-" * 20)
+
+    print("\n" + "="*45)
+    if all(checklist) and len(checklist) == len(mission_points):
+        print("✅ MISSION STATUS: READY TO LAUNCH!")
+        print("   Eksekusi dengan tenang. Patuhi rencana.")
+        print("   Ingat: Fokus pada PROSES, bukan HASIL.")
+    else:
+        print("❌ MISSION STATUS: ABORTED (BATAL)!")
+        print("   Jangan memaksakan diri masuk ke market.")
+        print("   Matikan layar, amankan modal, jauhi HP sejenak.")
+    print("="*45)
+    
+    input("\nTekan Enter untuk keluar...")
+
+if __name__ == "__main__":
+    trading_checkpoint()
